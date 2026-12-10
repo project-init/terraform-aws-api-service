@@ -69,6 +69,12 @@ variable "force_new_deployment" {
   description = "Whether to force a new deployment when updating the ecs service."
 }
 
+variable "health_check_grace_period_seconds" {
+  type        = number
+  default     = null
+  description = "How long, in seconds, ECS ignores failing load balancer health checks after a task starts. Leave null to use the ECS default of no grace period."
+}
+
 ########################################################################################################################
 ### ECS Task
 ########################################################################################################################

@@ -92,6 +92,8 @@ resource "aws_ecs_service" "aws-ecs-service" {
   enable_execute_command = true
   propagate_tags         = "SERVICE"
 
+  health_check_grace_period_seconds = var.health_check_grace_period_seconds
+
   dynamic "capacity_provider_strategy" {
     for_each = var.capacity_providers
     content {
