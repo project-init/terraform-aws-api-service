@@ -13,6 +13,13 @@ target group, and the module assumes everything else is in place to manage the t
 
 Check our [Examples](examples) for full usage information.
 
+### IAM
+
+The module creates one role and uses it as both the ECS task role and execution role. On its own, the role can pull
+the image, write the container's logs, and accept ECS Exec sessions. Attach your workload's policies, including read
+access to the secrets you pass in `secrets`, to the role named by `service_iam_role_name`. Whoever runs
+`aws ecs execute-command` needs `ecs:ExecuteCommand` in their own policy; the role never holds it.
+
 ## Useful Docs
 
 * [Code of Conduct](./CODE_OF_CONDUCT.md)
